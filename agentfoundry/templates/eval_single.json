@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "name": "eval-single-agent",
+  "description": "Evaluation baseline: one agent, same model and token cap. Ends at the report (no publication).",
+  "inputs": {"goal": "string", "notes": "artifact_set"},
+  "limits": {"max_steps": 16, "max_tokens": 32768, "max_branches": 1},
+  "nodes": [
+    {"id": "start", "kind": "start"},
+    {"id": "solo", "kind": "agent", "inputs": {"goal": {"ref": "start.goal"}, "notes": {"ref": "start.notes"}},
+     "config": {"max_output_tokens": 1200}},
+    {"id": "end", "kind": "end", "inputs": {"result": {"ref": "solo.report"}}}
+  ]
+}

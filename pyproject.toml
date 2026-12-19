@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentfoundry"
+version = "1.0.0"
+description = "Local workbench for bounded, typed multi-agent workflows: compile, run durably, approve effects, replay offline."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+agentfoundry = "agentfoundry.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agentfoundry*"]
+
+[tool.setuptools.package-data]
+agentfoundry = ["templates/*.json", "fixtures/*.json", "fixtures/notes/*.md", "fixtures/issues/*.md",
+                "fixtures/datasets/*.json", "fixtures/eval/*.json", "fixtures/eval/*.lock", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["demo-output", ".agentfoundry"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "B008", "B904", "RUF001", "RUF002", "RUF003", "SIM105", "SIM108"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agentfoundry"]
+known-local-folder = ["conftest"]

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "eval-planner-worker-merge",
+  "description": "Evaluation variant: planner and parallel workers, then a deterministic merge with no reviewer. Ends at the report.",
+  "inputs": {"goal": "string", "notes": "artifact_set"},
+  "limits": {"max_steps": 32, "max_tokens": 32768, "max_branches": 4},
+  "nodes": [
+    {"id": "start", "kind": "start"},
+    {"id": "plan", "kind": "planner", "inputs": {"goal": {"ref": "start.goal"}, "notes": {"ref": "start.notes"}},
+     "config": {"max_tasks": 4}},
+    {"id": "work", "kind": "foreach", "inputs": {"items": {"ref": "plan.tasks"}, "notes": {"ref": "start.notes"}},
+     "config": {"max": 4, "body": "worker"}},
+    {"id": "gather", "kind": "join", "inputs": {"items": {"ref": "work.results"}}},
+    {"id": "merge", "kind": "merge", "inputs": {"goal": {"ref": "start.goal"}, "findings": {"ref": "gather.items"}}},
+    {"id": "end", "kind": "end", "inputs": {"result": {"ref": "merge.report"}}}
+  ]
+}

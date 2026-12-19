@@ -1,0 +1,33 @@
+# cp .env.example .env   (then set AF_ADMIN_PASSWORD)
+# docker compose up --build                     ->  http://localhost:8765  (sign in as "local")
+# docker compose --profile ollama up --build    ->  also starts a local Ollama server
+# docker compose run --rm agentfoundry demo     ->  the offline feature tour in a container
+services:
+  agentfoundry:
+    build: .
+    image: agentfoundry:local
+    ports:
+      - "127.0.0.1:8765:8765"   # loopback only; put TLS and a proxy in front before exposing it
+    environment:
+      AF_ADMIN_PASSWORD: ${AF_ADMIN_PASSWORD:?set AF_ADMIN_PASSWORD in .env (see .env.example)}
+      AF_SEED_DEMO: ${AF_SEED_DEMO:-1}
+      AF_OLLAMA_URL: ${AF_OLLAMA_URL:-}
+      AF_ALLOW_REMOTE_MODEL: ${AF_ALLOW_REMOTE_MODEL:-}
+    volumes:
+      - agentfoundry-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  agentfoundry-data:
+  ollama-models:

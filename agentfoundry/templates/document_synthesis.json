@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "name": "document-synthesis",
+  "description": "Planner splits the notes into tasks, workers extract cited findings in parallel, a reviewer writes the report, a human approves publication.",
+  "inputs": {"goal": "string", "notes": "artifact_set"},
+  "limits": {"max_steps": 32, "max_tokens": 32768, "max_branches": 4},
+  "nodes": [
+    {"id": "start", "kind": "start"},
+    {"id": "plan", "kind": "planner",
+     "inputs": {"goal": {"ref": "start.goal"}, "notes": {"ref": "start.notes"}},
+     "config": {"max_tasks": 4, "worker_tools": ["read_note", "search_notes"], "max_output_tokens": 800}},
+    {"id": "work", "kind": "foreach",
+     "inputs": {"items": {"ref": "plan.tasks"}, "notes": {"ref": "start.notes"}},
+     "config": {"max": 4, "body": "worker", "max_output_tokens": 800}},
+    {"id": "gather", "kind": "join", "inputs": {"items": {"ref": "work.results"}}},
+    {"id": "review", "kind": "reviewer",
+     "inputs": {"goal": {"ref": "start.goal"}, "findings": {"ref": "gather.items"}},
+     "config": {"max_revisions": 2, "max_output_tokens": 1200}},
+    {"id": "approve", "kind": "approval", "inputs": {"report": {"ref": "review.report"}},
+     "config": {"tool": "publish_report", "expires_minutes": 1440}},
+    {"id": "publish", "kind": "tool",
+     "inputs": {"report": {"ref": "approve.report"}, "name": {"literal": "project-summary"}},
+     "config": {"tool": "publish_report"}},
+    {"id": "end", "kind": "end", "inputs": {"result": {"ref": "publish.report_ref"}}}
+  ]
+}

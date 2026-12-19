@@ -1,0 +1,44 @@
+[
+ {
+  "customer_id": "c-101",
+  "email": "buyer1@example.com",
+  "plan": "team",
+  "signup_date": "2026-01-11"
+ },
+ {
+  "customer_id": "c-102",
+  "email": "buyer2@example.com",
+  "plan": "solo",
+  "signup_date": "2026-02-12"
+ },
+ {
+  "customer_id": "c-103",
+  "email": "buyer3@example.com",
+  "plan": "team",
+  "signup_date": "2026-03-13"
+ },
+ {
+  "customer_id": "c-104",
+  "email": "buyer4@example.com",
+  "plan": "solo",
+  "signup_date": "2026-04-14"
+ },
+ {
+  "customer_id": "c-105",
+  "email": "buyer5@example.com",
+  "plan": "team",
+  "signup_date": "2026-05-15"
+ },
+ {
+  "customer_id": "c-106",
+  "email": "buyer2@example.com",
+  "plan": "solo",
+  "signup_date": "2026-06-02"
+ },
+ {
+  "customer_id": "c-107",
+  "email": "",
+  "plan": "team",
+  "signup_date": "June 5"
+ }
+]

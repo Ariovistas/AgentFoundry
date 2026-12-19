@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+.venv
+venv
+.agentfoundry
+demo-output*
+docs/screenshots
+tests
+.env

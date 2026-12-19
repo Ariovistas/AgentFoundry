@@ -1,0 +1,196 @@
+{
+ "rows": [
+  {
+   "order_id": "ord-1001",
+   "customer_id": "c-102",
+   "amount": 26.75,
+   "currency": "USD",
+   "created_at": "2026-07-02",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1002",
+   "customer_id": "c-103",
+   "amount": 34.0,
+   "currency": "USD",
+   "created_at": "2026-07-03",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1003",
+   "customer_id": "c-104",
+   "amount": 41.25,
+   "currency": "USD",
+   "created_at": "2026-07-04",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1004",
+   "customer_id": "c-105",
+   "amount": 48.5,
+   "currency": "USD",
+   "created_at": "2026-07-05",
+   "status": "refunded"
+  },
+  {
+   "order_id": "ord-1005",
+   "customer_id": "c-101",
+   "amount": 55.75,
+   "currency": "USD",
+   "created_at": "2026-07-06",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1006",
+   "customer_id": "c-102",
+   "amount": -40.0,
+   "currency": "USD",
+   "created_at": "2026-07-07",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1007",
+   "customer_id": "c-103",
+   "amount": 70.25,
+   "currency": "USD",
+   "created_at": "2026-07-08",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1008",
+   "customer_id": "c-104",
+   "amount": 77.5,
+   "currency": "USD",
+   "created_at": "2026-07-09",
+   "status": "refunded"
+  },
+  {
+   "order_id": "ord-1008",
+   "customer_id": "c-105",
+   "amount": 84.75,
+   "currency": "USD",
+   "created_at": "2026-07-10",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1010",
+   "customer_id": "c-101",
+   "amount": 92.0,
+   "currency": "USD",
+   "created_at": "2026-07-11",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1011",
+   "customer_id": "c-102",
+   "amount": 99.25,
+   "currency": "USD",
+   "created_at": "2026-07-12",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1012",
+   "customer_id": "c-103",
+   "amount": -12.5,
+   "currency": "USD",
+   "created_at": "2026-07-13",
+   "status": "refunded"
+  },
+  {
+   "order_id": "ord-1013",
+   "customer_id": "c-104",
+   "amount": 113.75,
+   "currency": "USD",
+   "created_at": "2026-07-14",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1014",
+   "customer_id": "c-105",
+   "amount": 121.0,
+   "currency": "USD",
+   "created_at": "2026-07-15",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1015",
+   "customer_id": "c-101",
+   "amount": 128.25,
+   "currency": "USD",
+   "created_at": "31/07/2026",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1016",
+   "customer_id": "c-102",
+   "amount": 135.5,
+   "currency": "USD",
+   "created_at": "2026-07-17",
+   "status": "refunded"
+  },
+  {
+   "order_id": "ord-1017",
+   "customer_id": "c-103",
+   "amount": 142.75,
+   "currency": "USD",
+   "created_at": "2026-07-18",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1018",
+   "customer_id": "c-104",
+   "amount": 150.0,
+   "currency": "USD",
+   "created_at": "2026-07-19",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1019",
+   "customer_id": "c-105",
+   "amount": 157.25,
+   "currency": "USD",
+   "created_at": "2026-07-20",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1020",
+   "customer_id": "",
+   "amount": 164.5,
+   "currency": "USD",
+   "created_at": "2026-07-21",
+   "status": "refunded"
+  },
+  {
+   "order_id": "ord-1021",
+   "customer_id": "c-102",
+   "amount": 171.75,
+   "currency": "USD",
+   "created_at": "2026-07-22",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1022",
+   "customer_id": "c-103",
+   "amount": 179.0,
+   "currency": null,
+   "created_at": "2026-07-23",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1023",
+   "customer_id": "c-104",
+   "amount": 186.25,
+   "currency": "USD",
+   "created_at": "2026-07-24",
+   "status": "paid"
+  },
+  {
+   "order_id": "ord-1024",
+   "customer_id": "c-105",
+   "amount": 193.5,
+   "currency": "USD",
+   "created_at": "2026-07-25",
+   "status": "refunded"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "SLA": "Service level agreement: the response and uptime targets the team has promised.",
+  "MVP": "Minimum viable product: the smallest release that real users can try.",
+  "QA": "Quality assurance: the testing pass before a release goes out.",
+  "ETA": "Estimated time of arrival: when a piece of work is expected to land.",
+  "PII": "Personally identifiable information: data that can identify a person and needs care.",
+  "RFC": "Request for comments: a written design proposal circulated for feedback.",
+  "OKR": "Objectives and key results: the goals a team measures itself against.",
+  "API": "Application programming interface: the contract other software calls.",
+  "SDK": "Software development kit: libraries and tools for building against a platform.",
+  "UAT": "User acceptance testing: real users check the release before sign-off.",
+  "P1": "Priority one: the most urgent class of issue, worked on before anything else.",
+  "RCA": "Root cause analysis: the write-up of why an incident happened."
+}

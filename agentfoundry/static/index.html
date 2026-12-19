@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentFoundry</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="card login-card" autocomplete="on">
+    <div class="brand big"><span class="logo" aria-hidden="true"></span>AgentFoundry</div>
+    <p class="muted">Durable, auditable multi-agent workflows. Local workbench.</p>
+    <label for="lname">Name</label><input id="lname" name="username" value="local" autocomplete="username">
+    <label for="lpass">Password</label><input id="lpass" name="password" type="password" autocomplete="current-password">
+    <button class="primary wide" type="submit">Sign in</button>
+    <details><summary class="muted">Use an API token instead</summary>
+      <label for="ltok">Token printed by <span class="mono">agentfoundry serve</span></label>
+      <input id="ltok" type="password" autocomplete="off"><button type="button" class="wide" data-action="use-token">Use token</button>
+    </details>
+    <p id="loginMsg" class="bad" role="alert"></p>
+  </form>
+</div>
+<div id="shell" class="shell" hidden>
+  <aside class="side">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>AgentFoundry</div>
+    <nav aria-label="Main">
+      <a href="#/overview" data-nav="overview">Overview</a>
+      <a href="#/runs" data-nav="runs">Runs</a>
+      <a href="#/approvals" data-nav="approvals">Approvals <span id="apCount" class="pill" hidden></span></a>
+      <a href="#/workflows" data-nav="workflows">Workflows</a>
+      <a href="#/inputs" data-nav="inputs">Inputs</a>
+      <a href="#/memory" data-nav="memory">Memory</a>
+      <a href="#/eval" data-nav="eval">Evaluation</a>
+      <a href="#/tools" data-nav="tools">Tools &amp; MCP</a>
+      <a href="#/admin" data-nav="admin">Admin</a>
+    </nav>
+    <div class="side-foot">
+      <div id="who" class="muted small"></div>
+      <label for="wsSel" class="small muted">Workspace</label><select id="wsSel"></select>
+      <button data-action="logout" class="wide small-btn">Sign out</button>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
